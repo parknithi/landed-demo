@@ -240,8 +240,8 @@ aside.f.on{transform:none}.fbtn{display:block}.kpis{grid-template-columns:repeat
 .rbtoday{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.rbtoday p{margin:0 0 8px}.rbbtns{display:flex;gap:8px;flex-wrap:wrap}.rbbtns .btn{flex:none}
 .rbh{font:700 15px 'Space Grotesk','IBM Plex Sans Thai',sans-serif;margin:18px 0 8px}
 .chk{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.ck{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}.ck:last-child{border:0}
-.ckd{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}.ck.y .ckd{background:var(--blue)}.ck.w .ckd{background:#D6A23A}.ck.n .ckd{background:var(--hot)}
+.ckr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}.ckr:last-child{border:0}
+.ckd{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}.ckr.y .ckd{background:var(--blue)}.ckr.w .ckd{background:#D6A23A}.ckr.n .ckd{background:var(--hot)}
 .ckb b{display:block;font-size:14px}.ckb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}.ckb code{font-size:11px;color:var(--mute)}
 .cka{display:flex;align-items:center;gap:10px;justify-content:flex-end;text-align:end}.cka .ms{margin:0;font-size:12px}.ckp{font-size:12px;color:var(--mute);min-width:36px}
 .btn.sm{min-height:36px;font-size:13px;padding:0 10px}
@@ -255,7 +255,7 @@ aside.f.on{transform:none}.fbtn{display:block}.kpis{grid-template-columns:repeat
 .pact{border:1px solid var(--blue);border-radius:12px;padding:16px;background:var(--panel)}.pacth{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:10px}.pacth .ms{margin:2px 0 0}
 .bok.sm{width:36px;height:36px;font-size:18px;margin:0}
 @media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr)}.pacth{grid-template-columns:auto minmax(0,1fr)}.pacth .pprice{grid-column:2}}.rbx summary{cursor:pointer;font-weight:600;padding:8px 0}
-@media(max-width:700px){.rbtop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:28px minmax(0,1fr)}.cka{grid-column:2;justify-content:flex-start}}
+@media(max-width:700px){.rbtop{grid-template-columns:minmax(0,1fr)}.ckr{grid-template-columns:28px minmax(0,1fr)}.cka{grid-column:2;justify-content:flex-start}}
 .help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .hcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .msgs{height:360px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px;margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px}
@@ -735,7 +735,7 @@ const lvl=v<60?"rbLow":v<85?"rbMid":"rbHigh";
 const act={book:["goBook","book"],mills:["goMills","mills"],more:["rbMore","more"],ask:["goAsk",""],buyer:["goBuyer",""]};
 return `<div class="rbtop"><div class="rbscore">${ring(v)}<div><p class="ml">${t("rbReady")}</p><b class="rblvl">${t(lvl)}</b><p class="ms">${t("rbFiles",{n:S.files.length})}</p></div></div>
 <div class="rbtoday"><p class="ml">${t("rbToday")}</p><p>${t("rbTodayV",{d:def,y:st.yr})}</p><p class="ms">${t("rbAfter")}</p><div class="rbbtns"><button class="btn pri" data-rbprev>${t("rbPrev")}</button><button class="btn" data-rbagain>${t("rbAgain")}</button></div></div></div>
-<h3 class="rbh">${t("rbChk")}</h3><div class="chk">${SCK.map(([k,r,w,e,go])=>{const s=e>=w?"y":e>0?"w":"n",a=act[go];return `<div class="ck ${s}"><span class="ckd">${s==="y"?"✓":s==="w"?"!":"✕"}</span><div class="ckb"><b>${t(k)}</b><small>${t(k+"n")}</small><code>${r}</code></div><div class="cka">${s==="y"?"":a&&a[1]?`<button class="btn sm" data-rbgo="${a[1]}">${t(a[0])}</button>`:a?`<span class="ms">${t(a[0])}</span>`:""}<span class="num ckp">${e}/${w}</span></div></div>`}).join("")}</div>
+<h3 class="rbh">${t("rbChk")}</h3><div class="chk">${SCK.map(([k,r,w,e,go])=>{const s=e>=w?"y":e>0?"w":"n",a=act[go];return `<div class="ckr ${s}"><span class="ckd">${s==="y"?"✓":s==="w"?"!":"✕"}</span><div class="ckb"><b>${t(k)}</b><small>${t(k+"n")}</small><code>${r}</code></div><div class="cka">${s==="y"?"":a&&a[1]?`<button class="btn sm" data-rbgo="${a[1]}">${t(a[0])}</button>`:a?`<span class="ms">${t(a[0])}</span>`:""}<span class="num ckp">${e}/${w}</span></div></div>`}).join("")}</div>
 <div id="planbox">${planBox()}</div><details class="rbx"><summary>${t("rbFields")}</summary>${SME_EX.map(([g,rows])=>`<div class="sec"><h3>${t(g)}</h3><table class="ext stack"><thead><tr><th>${t("fField")}</th><th>${t("fValue")}</th><th>${t("fSrc")}</th><th>${t("fSt")}</th></tr></thead><tbody>${rows.map(r=>`<tr><td><code>${r[0]}</code></td><td><b>${esc(r[1])}</b></td><td>${esc(r[2]||"–")}</td><td>${stChip(r[3])}</td></tr>`).join("")}</tbody></table></div>`).join("")}</details>
 <p class="demo">${t("rbNote")}</p><input id="sfile2" type="file" multiple hidden>`}
 const reSme=()=>{const p=$("#rbp");if(p)p.innerHTML=smePanel()};
