@@ -108,6 +108,33 @@ aside.f{background:var(--panel);border:1px solid var(--line);border-radius:14px;
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:10px;animation:in .35s ease both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
+.cover{position:fixed;inset:0;z-index:60;background:#0B1620;color:#F3F1EC;display:grid;place-items:center;overflow:auto}
+.cover[hidden]{display:none}
+.cover .cbg{position:fixed;inset:0;width:100%;height:100%;display:block}
+.cbg .ld{fill:#14273A;stroke:#24405A;stroke-width:1px}.cbg .bd{fill:none;stroke:#203A52;stroke-width:.8px;stroke-dasharray:3 3}
+.cbg .rt{fill:none;stroke-width:1.6px;opacity:.55;stroke-dasharray:6 10;animation:cflow 2.8s linear infinite}
+.cbg .dt{stroke-width:10px;stroke-linecap:round}.cbg .pt{stroke:#F3F1EC;stroke-width:14px;stroke-linecap:square}
+.cbg .pl{stroke:#F3F1EC;stroke-width:2px;fill:none;opacity:.6;animation:cping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cflow{to{stroke-dashoffset:-32}}@keyframes cping{from{transform:scale(.4);opacity:.8}to{transform:scale(2.4);opacity:0}}
+.cover .cveil{position:fixed;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(11,22,32,.78),rgba(11,22,32,.35) 70%,rgba(11,22,32,.7));pointer-events:none}
+.cvin{position:relative;z-index:2;text-align:center;padding:72px 20px 40px;max-width:780px;width:100%;box-sizing:border-box}
+.clogo{font:700 clamp(60px,12vw,120px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}.clogo b{color:#5FA4DE}
+.ctag{margin:14px 0 0;font:600 13px/1.4 'Space Grotesk','IBM Plex Sans Thai',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8FBCE6}
+.clead{font-size:clamp(17px,2.3vw,21px);line-height:1.5;color:#C9D6E3;margin:14px auto 34px;max-width:560px}
+.cgo{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.cgo button{text-align:left;display:flex;gap:14px;align-items:flex-start;background:rgba(20,36,50,.85);border:1px solid #2C4458;border-radius:16px;padding:22px;color:inherit;font:inherit;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s,border-color .15s,background .15s;min-height:44px}
+.cgo button:hover{border-color:#5FA4DE;transform:translateY(-2px)}.cgo button.pri{background:#1F6FB2;border-color:#3D8BD0}.cgo button.pri:hover{background:#2479C0}
+.cgo .cvic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.cgo b{display:block;font:700 21px/1.2 'Space Grotesk','IBM Plex Sans Thai',sans-serif;margin:2px 0 6px}.cgo small{display:block;font-size:14px;line-height:1.45;color:#D5E1EC}
+.cgo .cvar{margin-left:auto;align-self:center;opacity:.7;flex:none}
+.clang{position:fixed;top:16px;right:16px;z-index:3;display:flex;background:rgba(20,36,50,.85);border:1px solid #2C4458;border-radius:22px;padding:3px}
+.clang button{background:none;border:0;color:#C9D6E3;font:600 14px/1 Inter,sans-serif;min-width:44px;min-height:38px;border-radius:18px;cursor:pointer}.clang button.on{background:#F3F1EC;color:#0B1620}
+html[lang=th] .ctag{letter-spacing:.02em;font-size:14px}
+.cfoot{margin-top:26px;font-size:13px;color:#8DA2B5}
+.logo.home{cursor:pointer}
+@media(max-width:620px){.cgo{grid-template-columns:1fr}.cvin{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){.cbg .rt,.cbg .pl{animation:none}.cgo button{transition:none}}
+
 .rk{font:700 15px 'Space Grotesk',Inter,sans-serif;color:var(--mute);text-align:center}
 .dial{--p:50;width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin-top:4px}
 .dial span{background:var(--panel);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px 'Space Grotesk',Inter,sans-serif;color:var(--ink)}
@@ -252,9 +279,10 @@ aside.f.on{transform:none}.fbtn{display:block}.kpis{grid-template-columns:repeat
 </style>
 </head>
 <body>
+<section class="cover" id="cover" hidden aria-label="LANDED"></section>
 <header>
 <div class="hbar">
-<div class="logo" dir="ltr">LANDED<b>.</b></div>
+<div class="logo home" dir="ltr" role="button" tabindex="0" id="homeLogo" aria-label="LANDED home">LANDED<b>.</b></div>
 <div class="tag" data-i="tagline">Verified steel mill marketplace</div>
 <div class="mode" role="group" aria-label="View"><button id="mBuy" class="on" data-i="modeBuy">Buying steel</button><button id="mMill" data-i="modeMill">I'm a mill</button></div>
 <div class="sp"></div>
@@ -304,7 +332,7 @@ aside.f.on{transform:none}.fbtn{display:block}.kpis{grid-template-columns:repeat
 
 <script>
 {
-const T={en:{reset2:"Reset demo",modeBuy:"Buying steel",modeMill:"I'm a mill",thmD:"Switch to dark mode",thmL:"Switch to light mode",tagline:"Verified steel mill marketplace",basket:"RFQ basket",sourcing:"Sourcing wire rod for",product:"Carbon steel bolts, HS 7318 15, export to EU",year:"EU import year",vol:"Your bolt output, t a year",eua:"Carbon price, € per t CO₂",filters:"Filters",search:"Search mill, city or grade",sortby:"Sort by",methT:"How LANDED scores and prices each mill",demo:"Demo data. All mills are fictional. CBAM figures use EU default values (Implementing Regulation 2026/1740) and illustrative intensities.",
+const T={en:{reset2:"Reset demo",cvLead:"Find steel whose carbon numbers count under EU CBAM, and the mills that make it.",cvBuyS:"Compare mills on carbon, price and import duty, then send one RFQ.",cvMillS:"List your plant, prove your carbon and win export orders.",cvFoot:"Demo with fictional mills",modeBuy:"Buying steel",modeMill:"I'm a mill",thmD:"Switch to dark mode",thmL:"Switch to light mode",tagline:"Verified steel mill marketplace",basket:"RFQ basket",sourcing:"Sourcing wire rod for",product:"Carbon steel bolts, HS 7318 15, export to EU",year:"EU import year",vol:"Your bolt output, t a year",eua:"Carbon price, € per t CO₂",filters:"Filters",search:"Search mill, city or grade",sortby:"Sort by",methT:"How LANDED scores and prices each mill",demo:"Demo data. All mills are fictional. CBAM figures use EU default values (Implementing Regulation 2026/1740) and illustrative intensities.",
 s_score:"LANDED score",s_total:"Total landed cost",s_cbam:"CBAM cost",s_price:"Price per tonne",s_ship:"Shipping cost",s_lead:"Lead time",s_co2:"Lowest carbon",s_name:"Name A to Z",
 k1:"Best total landed cost",k1s:"per t of bolts, all costs in",k2:"Lowest CBAM cost",k2s:"per t of bolts",k3:"CBAM at the EU default",k3s:"per t of bolts if no mill data",k4:"Your potential saving",k4s:"a year vs the default, best verified mill",
 country:"Country",route:"Steel route",eaf:"Scrap EAF",bof:"Blast furnace BF-BOF",status:"Emissions data",ver:"Verified",prov:"Provided, not verified",none:"No data",maxship:"Max shipping cost",maxlead:"Max lead time",cert:"Certification",iatf:"IATF 16949 only",reset:"Reset",days:"days",
@@ -318,7 +346,7 @@ empty:"Your RFQ basket is empty. Add mills from the list to request quotes.",mon
 port:"Discharge port",incS:"Incoterm",pay:"Payment",note:"Note to mills",noteph:"Grade, coil weight, packing or test needs",send:"Send RFQ to {n} mills",sent:"RFQ sent",sentS:"Mills usually reply within 48 hours. Quotes arrive in your basket with verified CBAM figures.",ref:"Reference",ev:"After delivery LANDED builds your CBAM evidence pack, with plant ID, verifier report and embedded emissions per lot.",newb:"Start a new RFQ",
 toastAdd:"Added to RFQ basket",toastRm:"Removed from basket",
 meth:"<p><b>LANDED score</b> out of 100 combines total landed cost (45%), carbon intensity (25%), data trust (20%: verified 100, provided 55, none 0) and on-time delivery (10%). Sponsored placement never changes it.</p><p><b>CBAM per t of bolts</b> assumes 1.10 t of wire rod per t of bolts plus 0.10 t CO₂ from your own plant. Verified mills use their plant data minus the free-allocation benchmark for their route (BF-BOF 1.364, scrap EAF 0.066) times the year's CBAM factor (97.5% in 2026 to 0% in 2034). Unverified mills fall back to the EU default for Thai bolts, 2.408 t CO₂ per t plus the mark-up (10% in 2026, 20% in 2027, 30% from 2028).</p><p><b>Total landed cost</b> is 1.10 × (FOB + shipping) × (1 + duty), plus CBAM at €1 = US$1.08. Carbon price and year are yours to change above.</p>"},
-th:{reset2:"รีเซ็ตเดโม",modeBuy:"ซื้อเหล็ก",modeMill:"ฉันเป็นโรงงานเหล็ก",thmD:"เปลี่ยนเป็นโหมดมืด",thmL:"เปลี่ยนเป็นโหมดสว่าง",tagline:"ตลาดโรงงานเหล็กที่ทวนสอบแล้ว",basket:"ใบขอราคา",sourcing:"จัดหาลวดเหล็กสำหรับ",product:"สลักเกลียวเหล็กกล้าคาร์บอน HS 7318 15 ส่งออกสหภาพยุโรป",year:"ปีที่นำเข้า EU",vol:"ปริมาณสลักเกลียวที่ผลิต ตันต่อปี",eua:"ราคาคาร์บอน € ต่อตัน CO₂",filters:"ตัวกรอง",search:"ค้นหาโรงงาน เมือง หรือเกรดเหล็ก",sortby:"เรียงตาม",methT:"LANDED ให้คะแนนและคำนวณต้นทุนอย่างไร",demo:"ข้อมูลตัวอย่าง โรงงานทั้งหมดเป็นชื่อสมมติ ตัวเลข CBAM ใช้ค่าเริ่มต้นของ EU (ระเบียบ 2026/1740) และค่าความเข้มคาร์บอนเพื่อการสาธิต",
+th:{reset2:"รีเซ็ตเดโม",cvLead:"หาเหล็กที่ตัวเลขคาร์บอนใช้ได้จริงภายใต้ CBAM ของสหภาพยุโรป และโรงงานที่ผลิตเหล็กนั้น",cvBuyS:"เปรียบเทียบโรงงานเหล็กด้วยคาร์บอน ราคา และภาษีนำเข้า แล้วส่งคำขอราคาครั้งเดียว",cvMillS:"ลงทะเบียนโรงงาน พิสูจน์ตัวเลขคาร์บอน และรับคำสั่งซื้อส่งออก",cvFoot:"เดโมนี้ใช้โรงงานสมมติ",modeBuy:"ซื้อเหล็ก",modeMill:"ฉันเป็นโรงงานเหล็ก",thmD:"เปลี่ยนเป็นโหมดมืด",thmL:"เปลี่ยนเป็นโหมดสว่าง",tagline:"ตลาดโรงงานเหล็กที่ทวนสอบแล้ว",basket:"ใบขอราคา",sourcing:"จัดหาลวดเหล็กสำหรับ",product:"สลักเกลียวเหล็กกล้าคาร์บอน HS 7318 15 ส่งออกสหภาพยุโรป",year:"ปีที่นำเข้า EU",vol:"ปริมาณสลักเกลียวที่ผลิต ตันต่อปี",eua:"ราคาคาร์บอน € ต่อตัน CO₂",filters:"ตัวกรอง",search:"ค้นหาโรงงาน เมือง หรือเกรดเหล็ก",sortby:"เรียงตาม",methT:"LANDED ให้คะแนนและคำนวณต้นทุนอย่างไร",demo:"ข้อมูลตัวอย่าง โรงงานทั้งหมดเป็นชื่อสมมติ ตัวเลข CBAM ใช้ค่าเริ่มต้นของ EU (ระเบียบ 2026/1740) และค่าความเข้มคาร์บอนเพื่อการสาธิต",
 s_score:"คะแนน LANDED",s_total:"ต้นทุนรวมถึงไทย",s_cbam:"ค่า CBAM",s_price:"ราคาต่อตัน",s_ship:"ค่าขนส่ง",s_lead:"ระยะเวลาส่งมอบ",s_co2:"คาร์บอนต่ำสุด",s_name:"ชื่อ A ถึง Z",
 k1:"ต้นทุนรวมต่ำสุด",k1s:"ต่อตันสลักเกลียว รวมทุกต้นทุน",k2:"ค่า CBAM ต่ำสุด",k2s:"ต่อตันสลักเกลียว",k3:"ค่า CBAM ตามค่าเริ่มต้น EU",k3s:"ต่อตันสลักเกลียว หากไม่มีข้อมูลโรงงาน",k4:"เงินที่คุณประหยัดได้",k4s:"ต่อปี เทียบค่าเริ่มต้น กับโรงงานที่ทวนสอบดีที่สุด",
 country:"ประเทศ",route:"กระบวนการผลิตเหล็ก",eaf:"เตาอาร์คไฟฟ้า เศษเหล็ก",bof:"เตาถลุงเหล็ก BF-BOF",status:"ข้อมูลการปล่อยคาร์บอน",ver:"ทวนสอบแล้ว",prov:"ส่งข้อมูลแล้ว ยังไม่ทวนสอบ",none:"ไม่มีข้อมูล",maxship:"ค่าขนส่งสูงสุด",maxlead:"ระยะส่งมอบสูงสุด",cert:"มาตรฐาน",iatf:"เฉพาะ IATF 16949",reset:"ล้างค่า",days:"วัน",
@@ -744,10 +772,29 @@ if(b.hasAttribute("data-subgo")){const f=st.subf,ok=f.co.trim()&&/^[^@\s]+@[^@\s
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.sf;if(!k)return;st.subf[k]=e.target.value;const er=$("#serr");if(er)er.hidden=true});
 
 window.addEventListener("hashchange",()=>{if(location.hash==="#help"){st.btab="help";showBtab()}});
+const coverSvg=()=>{const rts=M.map(m=>{const p=pts(m.id,"lcb").map(q=>PJ(...q));return `<path class="rt" d="${smooth(p)}" stroke="${({v:"#5FA4DE",p:"#D6A23A",n:"#F08A4B"})[m.s]}"/>`}).join("");
+const dots=M.map(m=>{const[x,y]=PJ(...LL[m.id]);return `<path class="dt" d="M${x} ${y}h0" stroke="${({v:"#5FA4DE",p:"#D6A23A",n:"#F08A4B"})[m.s]}"/>`}).join("");
+const[px,py]=PJ(...PORTS.lcb.c);
+return `<svg class="cbg" viewBox="-140 -60 1240 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="ld" d="${GEO.land}" vector-effect="non-scaling-stroke"/><path class="bd" d="${GEO.bord}" vector-effect="non-scaling-stroke"/><g vector-effect="non-scaling-stroke">${rts}</g>${dots}<circle class="pl" cx="${px}" cy="${py}" r="14"/><path class="pt" d="M${px} ${py}h0"/></svg>`};
+const icBuy=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>`,icMill=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V10l5 3V10l5 3V6l8-3v18z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg>`,icAr=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+function showCover(on){const c=$("#cover");if(!c)return;if(!on){c.hidden=true;c.innerHTML="";document.body.style.overflow="";return}
+document.documentElement.lang=st.lang;document.documentElement.dir="ltr";
+c.innerHTML=`${coverSvg()}<div class="cveil"></div><div class="clang" role="group" aria-label="Language">${["en","th"].map(l=>`<button data-clang="${l}" class="${st.lang===l?"on":""}" aria-pressed="${st.lang===l}">${l.toUpperCase()}</button>`).join("")}</div>
+<div class="cvin"><h1 class="clogo" dir="ltr">LANDED<b>.</b></h1><p class="ctag">${t("tagline")}</p><p class="clead">${t("cvLead")}</p>
+<div class="cgo"><button class="pri" data-go="buy"><span class="cvic">${icBuy}</span><span><b>${t("modeBuy")}</b><small>${t("cvBuyS")}</small></span><span class="cvar">${icAr}</span></button><button data-go="mill"><span class="cvic">${icMill}</span><span><b>${t("modeMill")}</b><small>${t("cvMillS")}</small></span><span class="cvar">${icAr}</span></button></div>
+<p class="cfoot">${t("cvFoot")}</p></div>`;c.hidden=false;document.body.style.overflow="hidden";c.scrollTop=0}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go],[data-clang],#homeLogo");if(!b)return;
+if(b.id==="homeLogo"){showCover(true);try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}return}
+if(b.dataset.clang){st.lang=b.dataset.clang;save();all();showCover(true);$(`[data-clang="${st.lang}"]`)?.focus();return}
+const go=b.dataset.go;showCover(false);if(go==="mill")setMode("mill");else{setMode("buy");st.btab="shop";showBtab()}window.scrollTo({top:0})});
+document.addEventListener("keydown",e=>{if(e.target.id==="homeLogo"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
+window.addEventListener("hashchange",()=>{if(location.hash)showCover(false)});
+
 $("#mlang").innerHTML=Object.entries(LN).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 all();
 $("#mlang").value=st.mlang;
 if(location.hash==="#mill")setMode("mill");if(location.hash==="#help"){st.btab="help";showBtab()}
+if(!location.hash)showCover(true);
 try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()})}}catch(e){}
 }
 </script>
